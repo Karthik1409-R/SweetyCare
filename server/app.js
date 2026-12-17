@@ -8,9 +8,18 @@ import readingsRoutes from "./routes/readingsRoutes.js";
 
 export function createApp() {
   const app = express();
-  const clientOrigin = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+  const rawOrigins = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+  const allowedOrigins = rawOrigins
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-  app.use(cors({ origin: clientOrigin, credentials: true }));
+  app.use(
+    cors({
+      origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
+      credentials: true,
+    }),
+  );
   app.use(express.json({ limit: "10kb" }));
   app.use(cookieParser());
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AuthContext } from "./authContext.js";
 import { authService } from "../services/authService.js";
 
@@ -6,6 +6,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
+  const justLoggedOutRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -39,6 +40,7 @@ export function AuthProvider({ children }) {
   }
 
   async function signin(credentials) {
+    justLoggedOutRef.current = false;
     const result = await authService.signin(credentials);
     setUser(result.user);
     setAuthError("");
@@ -64,10 +66,23 @@ export function AuthProvider({ children }) {
     setUser(nextUser);
   }, []);
 
+  const consumeJustLoggedOut = useCallback(() => {
+    if (!justLoggedOutRef.current) return false;
+    justLoggedOutRef.current = false;
+    return true;
+  }, []);
+
   async function logout() {
-    await authService.logout();
-    setUser(null);
-    setAuthError("");
+    justLoggedOutRef.current = true;
+    try {
+      await authService.logout();
+      setUser(null);
+      setAuthError("");
+    } finally {
+      window.setTimeout(() => {
+        justLoggedOutRef.current = false;
+      }, 200);
+    }
   }
 
   return (
@@ -80,6 +95,7 @@ export function AuthProvider({ children }) {
         signin,
         refreshSession,
         updateUser,
+        consumeJustLoggedOut,
         logout,
       }}
     >

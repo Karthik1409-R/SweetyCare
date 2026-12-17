@@ -5,6 +5,7 @@ import { useAuth } from "./context/authContext.js";
 import AddReading from "./pages/AddReading.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
+import NotFound from "./pages/NotFound.jsx";
 import Readings from "./pages/Readings.jsx";
 import Reports from "./pages/Reports.jsx";
 import Signin from "./pages/Signin.jsx";
@@ -39,7 +40,7 @@ export default function App() {
         <Route path="profile" element={<Settings />} />
         <Route path="settings" element={<Settings />} />
       </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

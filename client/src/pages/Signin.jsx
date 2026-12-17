@@ -36,7 +36,11 @@ export default function Signin() {
     setError("");
     try {
       const result = await signin(form);
-      navigate(location.state?.from?.pathname || "/dashboard", {
+      const from = location.state?.from;
+      const redirectTo = from?.pathname
+        ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+        : "/dashboard";
+      navigate(redirectTo, {
         replace: true,
         state: { notice: result.message },
       });
