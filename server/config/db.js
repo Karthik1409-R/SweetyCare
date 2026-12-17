@@ -9,7 +9,7 @@ export const pool = new Pool({
 });
 
 pool.on("connect", () => {
-    console.log("PostgreSQL client connected");
+    console.log("PostgreSQL connected");
 });
 
 pool.on("error", (err) => {
