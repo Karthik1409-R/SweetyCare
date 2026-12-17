@@ -9,7 +9,6 @@ import {
   Menu,
   Plus,
   Settings,
-  UserRound,
   X,
 } from "lucide-react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
@@ -21,7 +20,6 @@ const navigation = [
   { label: "Add Reading", to: "/readings/add", icon: Plus },
   { label: "View Readings", to: "/readings", icon: ListChecks, end: true },
   { label: "Reports", to: "/reports", icon: BarChart3 },
-  { label: "Profile", to: "/profile", icon: UserRound },
   { label: "Settings", to: "/settings", icon: Settings },
 ];
 

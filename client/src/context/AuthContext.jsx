@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AuthContext } from "./authContext.js";
 import { authService } from "../services/authService.js";
 
@@ -45,6 +45,25 @@ export function AuthProvider({ children }) {
     return result;
   }
 
+  const refreshSession = useCallback(async () => {
+    try {
+      const result = await authService.getSession();
+      setUser(result.user);
+      setAuthError("");
+      return result.user;
+    } catch (error) {
+      if (error.response?.status === 401) {
+        setUser(null);
+        return null;
+      }
+      throw error;
+    }
+  }, []);
+
+  const updateUser = useCallback((nextUser) => {
+    setUser(nextUser);
+  }, []);
+
   async function logout() {
     await authService.logout();
     setUser(null);
@@ -53,7 +72,16 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, authError, signup, signin, logout }}
+      value={{
+        user,
+        loading,
+        authError,
+        signup,
+        signin,
+        refreshSession,
+        updateUser,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

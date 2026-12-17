@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react";
 import {
   CartesianGrid,
   Legend,
@@ -10,88 +11,267 @@ import {
 } from "recharts";
 
 const timeSlots = [
-  { key: "morning_fasting", label: "Morning fasting", color: "#15803D" },
-  { key: "after_breakfast", label: "After breakfast", color: "#557E5B" },
-  { key: "after_lunch", label: "After lunch", color: "#367654" },
-  { key: "after_dinner", label: "After dinner", color: "#5C8B66" },
+  { key: "morning_fasting", label: "Morning fasting", color: "#15803d" },
+  { key: "after_breakfast", label: "After breakfast", color: "#0d9488" },
+  { key: "after_lunch", label: "After lunch", color: "#65a30d" },
+  { key: "after_dinner", label: "After dinner", color: "#166534" },
 ];
 
+const slotOrder = new Map(timeSlots.map((slot, index) => [slot.key, index]));
+
+const monthOptions = Array.from({ length: 12 }, (_, index) => {
+  const monthNumber = index + 1;
+  const label = new Intl.DateTimeFormat(undefined, { month: "long" }).format(
+    new Date(2026, index, 1),
+  );
+  return { value: monthNumber, label };
+});
+
 function formatDay(value) {
-  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" })
-    .format(new Date(`${value}T12:00:00`));
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(
+    new Date(`${value}T12:00:00`),
+  );
+}
+
+function formatFullDate(value) {
+  return new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(`${value}T12:00:00`));
+}
+
+function CustomChartTooltip({ active, payload }) {
+  if (!active || !payload || payload.length === 0) {
+    return null;
+  }
+
+  const row = payload[0]?.payload;
+  const sortedEntries = [...payload]
+    .filter((entry) => entry.value !== undefined && entry.value !== null)
+    .sort(
+      (a, b) =>
+        (slotOrder.get(a.dataKey) ?? 99) - (slotOrder.get(b.dataKey) ?? 99),
+    );
+
+  return (
+    <div className="min-w-[190px] rounded-xl border border-sweety-border bg-white/95 p-3 shadow-lg backdrop-blur-sm">
+      <p className="mb-2 border-b border-sweety-border pb-1.5 text-xs font-bold text-sweety-forest">
+        {row?.fullDate || row?.label}
+      </p>
+      <ul className="m-0 list-none space-y-1.5 p-0">
+        {sortedEntries.map((entry) => (
+          <li
+            className="flex items-center justify-between gap-4 text-xs"
+            key={entry.dataKey}
+          >
+            <span className="flex items-center gap-2 font-medium text-sweety-muted">
+              <span
+                aria-hidden="true"
+                className="size-2.5 shrink-0 rounded-full"
+                style={{ backgroundColor: entry.color }}
+              />
+              {entry.name}
+            </span>
+            <span className="font-display font-bold text-sweety-forest">
+              {entry.value}{" "}
+              <span className="font-sans text-[10px] font-medium text-sweety-subtle">
+                mg/dL
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export default function GlucoseChart({
-  readings,
+  readings = [],
   period,
   onPeriodChange,
   showPeriodFilter = true,
+  showMonthYearFilter = false,
+  selectedMonth,
+  selectedYear,
+  onMonthChange,
+  onYearChange,
+  yearOptions = [],
+  loading = false,
+  error = "",
+  onRetry,
+  title = "Glucose trends",
+  subtitle = "Your recorded readings over time",
 }) {
   const groupedReadings = new Map();
   readings.forEach((reading) => {
     const current = groupedReadings.get(reading.reading_date) || {
       date: reading.reading_date,
       label: formatDay(reading.reading_date),
+      fullDate: formatFullDate(reading.reading_date),
     };
     current[reading.time_slot] = Number(reading.value);
     groupedReadings.set(reading.reading_date, current);
   });
-  const chartData = [...groupedReadings.values()];
+
+  const chartData = [...groupedReadings.values()].sort((a, b) =>
+    a.date < b.date ? -1 : a.date > b.date ? 1 : 0,
+  );
+
+  const selectedMonthLabel =
+    monthOptions.find((option) => option.value === selectedMonth)?.label || "";
 
   return (
     <section className="rounded-2xl border border-sweety-border bg-white p-4 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:p-6">
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+      <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
-          <h2 className="m-0 font-display text-base font-bold text-sweety-forest">Glucose trends</h2>
-          <p className="mb-0 mt-1 text-xs text-sweety-muted">Your recorded readings over time</p>
+          <h2 className="m-0 font-display text-base font-bold text-sweety-forest">
+            {title}
+          </h2>
+          <p className="mb-0 mt-1 text-xs text-sweety-muted">{subtitle}</p>
         </div>
-        {showPeriodFilter && (
-          <div className="flex rounded-xl bg-sweety-soft p-1" aria-label="Chart period">
-            {["week", "month"].map((option) => (
-              <button
-                aria-pressed={period === option}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                  period === option ? "bg-white text-sweety-primary shadow-sm" : "text-sweety-muted hover:text-sweety-forest"
-                }`}
-                key={option}
-                onClick={() => onPeriodChange(option)}
-                type="button"
-              >
-                {option}
-              </button>
-            ))}
+
+        {showMonthYearFilter ? (
+          <div className="flex flex-wrap items-center gap-2" aria-label="Chart month and year filter">
+            <label className="sr-only" htmlFor="chart-month-select">
+              Month
+            </label>
+            <select
+              aria-label="Select month"
+              className="h-9 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              id="chart-month-select"
+              onChange={(event) => onMonthChange?.(Number(event.target.value))}
+              value={selectedMonth}
+            >
+              {monthOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+
+            <label className="sr-only" htmlFor="chart-year-select">
+              Year
+            </label>
+            <select
+              aria-label="Select year"
+              className="h-9 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              id="chart-year-select"
+              onChange={(event) => onYearChange?.(Number(event.target.value))}
+              value={selectedYear}
+            >
+              {yearOptions.map((yearOption) => (
+                <option key={yearOption} value={yearOption}>
+                  {yearOption}
+                </option>
+              ))}
+            </select>
           </div>
+        ) : (
+          showPeriodFilter && (
+            <div className="flex rounded-xl bg-sweety-soft p-1" aria-label="Chart period">
+              {["week", "month"].map((option) => (
+                <button
+                  aria-pressed={period === option}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
+                    period === option
+                      ? "bg-white text-sweety-primary shadow-sm"
+                      : "text-sweety-muted hover:text-sweety-forest"
+                  }`}
+                  key={option}
+                  onClick={() => onPeriodChange(option)}
+                  type="button"
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          )
         )}
       </div>
 
-      {chartData.length === 0 ? (
-        <div className="grid min-h-[260px] place-items-center rounded-xl bg-sweety-background px-5 text-center">
+      {loading ? (
+        <div
+          className="flex min-h-[280px] flex-col items-center justify-center gap-2.5 rounded-xl bg-sweety-background text-xs text-sweety-muted sm:min-h-[320px]"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            className="size-6 animate-spin rounded-full border-2 border-sweety-primary/20 border-t-sweety-primary"
+          />
+          <span>Loading glucose chart…</span>
+        </div>
+      ) : error ? (
+        <div
+          className="flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-xl border border-rose-200 bg-rose-50/70 px-5 text-center sm:min-h-[320px]"
+          role="alert"
+        >
+          <p className="m-0 text-sm font-semibold text-rose-800">{error}</p>
+          {onRetry && (
+            <button
+              className="inline-flex min-h-9 items-center rounded-xl border border-rose-200 bg-white px-4 text-xs font-bold text-rose-700 transition hover:bg-rose-50"
+              onClick={onRetry}
+              type="button"
+            >
+              Try again
+            </button>
+          )}
+        </div>
+      ) : chartData.length === 0 ? (
+        <div className="grid min-h-[280px] place-items-center rounded-xl border border-dashed border-[#cce4d1] bg-sweety-background/60 px-5 text-center sm:min-h-[320px]">
           <div>
-            <p className="mb-1 font-semibold text-sweety-forest">No readings for this period yet</p>
-            <p className="m-0 text-xs text-sweety-muted">Add a reading to start seeing your trends.</p>
+            <span className="mx-auto mb-3 grid size-10 place-items-center rounded-xl bg-sweety-soft text-sweety-primary">
+              <CalendarDays size={19} />
+            </span>
+            <p className="mb-1 font-semibold text-sweety-forest">
+              {showMonthYearFilter && selectedMonthLabel && selectedYear
+                ? `No readings for ${selectedMonthLabel} ${selectedYear}`
+                : "No readings for this period yet"}
+            </p>
+            <p className="m-0 text-xs text-sweety-muted">
+              {showMonthYearFilter
+                ? "Choose another month or add a reading to see your glucose trends."
+                : "Add a reading to start seeing your trends."}
+            </p>
           </div>
         </div>
       ) : (
         <div className="h-[280px] w-full sm:h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 4, left: -12 }}>
+            <LineChart data={chartData} margin={{ top: 10, right: 14, bottom: 4, left: -10 }}>
               <CartesianGrid stroke="#e2eee5" strokeDasharray="4 4" vertical={false} />
-              <XAxis dataKey="label" tick={{ fill: "#607568", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis
-                unit=""
-                width={48}
+              <XAxis
+                dataKey="label"
+                interval="preserveStartEnd"
+                minTickGap={18}
                 tick={{ fill: "#607568", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
-                domain={["dataMin - 10", "dataMax + 10"]}
-                label={{ value: "mg/dL", angle: -90, position: "insideLeft", fill: "#607568", fontSize: 10 }}
               />
-              <Tooltip
-                formatter={(value, name) => [`${value} mg/dL`, name]}
-                labelFormatter={(label) => `Date: ${label}`}
-                contentStyle={{ borderRadius: 12, borderColor: "#e2eee5", fontSize: 12 }}
+              <YAxis
+                width={50}
+                tick={{ fill: "#607568", fontSize: 11 }}
+                axisLine={false}
+                tickLine={false}
+                domain={[
+                  (dataMin) => Math.max(0, Math.floor((dataMin - 15) / 10) * 10),
+                  (dataMax) => Math.ceil((dataMax + 15) / 10) * 10,
+                ]}
+                label={{
+                  value: "mg/dL",
+                  angle: -90,
+                  position: "insideLeft",
+                  fill: "#607568",
+                  fontSize: 10,
+                }}
               />
-              <Legend verticalAlign="bottom" height={38} iconType="circle" wrapperStyle={{ fontSize: 10 }} />
+              <Tooltip content={<CustomChartTooltip />} />
+              <Legend
+                verticalAlign="bottom"
+                height={38}
+                iconType="circle"
+                wrapperStyle={{ fontSize: 11 }}
+              />
               {timeSlots.map((slot) => (
                 <Line
                   key={slot.key}
@@ -100,9 +280,9 @@ export default function GlucoseChart({
                   name={slot.label}
                   stroke={slot.color}
                   strokeWidth={2.5}
-                  dot={{ r: 3, strokeWidth: 0 }}
-                  activeDot={{ r: 5 }}
-                  connectNulls={false}
+                  dot={{ r: 3.5, strokeWidth: 0, fill: slot.color }}
+                  activeDot={{ r: 5.5, strokeWidth: 2, stroke: "#ffffff" }}
+                  connectNulls
                 />
               ))}
             </LineChart>

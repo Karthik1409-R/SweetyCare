@@ -8,6 +8,8 @@ import {
   Plus,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import DeleteConfirmDialog from "../components/DeleteConfirmDialog.jsx";
+import EditReadingModal from "../components/EditReadingModal.jsx";
 import ReadingTable from "../components/ReadingTable.jsx";
 import StatCard from "../components/StatCard.jsx";
 import { useAuth } from "../context/authContext.js";
@@ -25,76 +27,135 @@ const quickSlots = [
 export default function Dashboard() {
   const { user } = useAuth();
   const location = useLocation();
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const yearOptions = Array.from({ length: 6 }, (_, index) => currentYear - index);
+
   const [period, setPeriod] = useState("week");
-  const [summary, setSummary] = useState(null);
-  const [chartReadings, setChartReadings] = useState([]);
-  const [recentReadings, setRecentReadings] = useState([]);
-  const [loadedPeriod, setLoadedPeriod] = useState(null);
-  const [error, setError] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState(() => now.getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState(currentYear);
+  const [refreshCount, setRefreshCount] = useState(0);
+  const [chartRetryCount, setChartRetryCount] = useState(0);
+
+  const [dashboardState, setDashboardState] = useState({
+    key: "",
+    summary: null,
+    recentReadings: [],
+    error: "",
+  });
+
+  const [chartState, setChartState] = useState({
+    key: "",
+    readings: [],
+    error: "",
+  });
+
   const [notice, setNotice] = useState(location.state?.notice || "");
-  const [deletingId, setDeletingId] = useState(null);
+  const [editingReading, setEditingReading] = useState(null);
+  const [deletingReading, setDeletingReading] = useState(null);
+  const [deletePending, setDeletePending] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+
+  const requestKey = `${period}:${refreshCount}`;
+  const chartRequestKey = `${selectedMonth}:${selectedYear}:${refreshCount}:${chartRetryCount}`;
 
   useEffect(() => {
     let active = true;
     Promise.all([
       readingsService.getSummary(period),
-      readingsService.list(period),
       readingsService.recent(5),
     ])
-      .then(([nextSummary, nextChartReadings, nextRecentReadings]) => {
+      .then(([nextSummary, nextRecentReadings]) => {
         if (!active) return;
-        setSummary(nextSummary);
-        setChartReadings(nextChartReadings);
-        setRecentReadings(nextRecentReadings);
-        setError("");
+        setDashboardState({
+          key: requestKey,
+          summary: nextSummary,
+          recentReadings: nextRecentReadings,
+          error: "",
+        });
       })
       .catch((requestError) => {
         if (active) {
-          setError(
-            requestError.response?.data?.message ||
+          setDashboardState((current) => ({
+            ...current,
+            key: requestKey,
+            error:
+              requestError.response?.data?.message ||
               "Could not load your readings. Please try again.",
-          );
+          }));
         }
-      })
-      .finally(() => {
-        if (active) setLoadedPeriod(period);
       });
 
     return () => {
       active = false;
     };
-  }, [period]);
+  }, [period, refreshCount, requestKey]);
 
-  async function handleDelete(id) {
-    setDeletingId(id);
-    setError("");
+  useEffect(() => {
+    let active = true;
+    readingsService
+      .list({
+        month: selectedMonth,
+        year: selectedYear,
+        limit: 200,
+      })
+      .then((readings) => {
+        if (!active) return;
+        setChartState({
+          key: chartRequestKey,
+          readings,
+          error: "",
+        });
+      })
+      .catch((requestError) => {
+        if (active) {
+          setChartState((current) => ({
+            ...current,
+            key: chartRequestKey,
+            error:
+              requestError.response?.data?.message ||
+              "Could not load monthly chart readings.",
+          }));
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [selectedMonth, selectedYear, refreshCount, chartRetryCount, chartRequestKey]);
+
+  async function handleSaveEdit(id, payload) {
+    const result = await readingsService.update(id, payload);
+    setEditingReading(null);
+    setNotice(result.message || "Reading updated successfully.");
+    setRefreshCount((count) => count + 1);
+  }
+
+  async function handleConfirmDelete() {
+    if (!deletingReading) return;
+    setDeletePending(true);
+    setDeleteError("");
     try {
-      await readingsService.remove(id);
-      const [nextSummary, nextChartReadings, nextRecentReadings] = await Promise.all([
-        readingsService.getSummary(period),
-        readingsService.list(period),
-        readingsService.recent(5),
-      ]);
-      setSummary(nextSummary);
-      setChartReadings(nextChartReadings);
-      setRecentReadings(nextRecentReadings);
-      setNotice("Reading deleted.");
+      const result = await readingsService.remove(deletingReading.id);
+      setDeletingReading(null);
+      setNotice(result.message || "Reading deleted successfully.");
+      setRefreshCount((count) => count + 1);
     } catch (requestError) {
-      setError(
+      setDeleteError(
         requestError.response?.data?.message ||
           "Could not delete this reading. Please try again.",
       );
     } finally {
-      setDeletingId(null);
+      setDeletePending(false);
     }
   }
 
-  function handlePeriodChange(nextPeriod) {
-    setError("");
-    setPeriod(nextPeriod);
-  }
+  const loading = dashboardState.key !== requestKey;
+  const chartLoading = chartState.key !== chartRequestKey;
+  const { summary, recentReadings, error } = dashboardState;
+  const chartReadings = chartState.readings;
+  const chartError = chartState.key === chartRequestKey ? chartState.error : "";
 
-  const loading = loadedPeriod !== period;
   const today = new Intl.DateTimeFormat(undefined, {
     weekday: "long",
     year: "numeric",
@@ -116,7 +177,7 @@ export default function Dashboard() {
       {error && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
           <span>{error}</span>
-          <button className="font-semibold underline" onClick={() => window.location.reload()} type="button">Retry</button>
+          <button className="font-semibold underline" onClick={() => setRefreshCount((count) => count + 1)} type="button">Retry</button>
         </div>
       )}
 
@@ -140,24 +201,53 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section aria-label="Glucose summary" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={CalendarDays} label="Today's Readings" value={summary?.today_count ?? null} note={hasReadings ? "Readings today" : "No readings yet"} tone="primary" />
-        <StatCard icon={Activity} label={`Average Glucose · ${period}`} value={summary?.average ?? null} note={summaryNote} tone="sage" />
-        <StatCard icon={ArrowUpRight} label="Highest Reading" value={summary?.highest ?? null} note={summaryNote} tone="light" />
-        <StatCard icon={ArrowDownRight} label="Lowest Reading" value={summary?.lowest ?? null} note={summaryNote} tone="forest" />
+      <section aria-label="Glucose summary" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="m-0 font-display text-sm font-bold text-sweety-forest">Summary overview</h2>
+          <div className="flex rounded-xl bg-sweety-soft p-1" aria-label="Summary period">
+            {["week", "month"].map((option) => (
+              <button
+                aria-pressed={period === option}
+                className={`rounded-lg px-3 py-1 text-xs font-semibold capitalize transition ${
+                  period === option
+                    ? "bg-white text-sweety-primary shadow-sm"
+                    : "text-sweety-muted hover:text-sweety-forest"
+                }`}
+                key={option}
+                onClick={() => setPeriod(option)}
+                type="button"
+              >
+                {option === "week" ? "7 days" : "30 days"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard icon={CalendarDays} label="Today's Readings" value={summary?.today_count ?? null} note={hasReadings ? "Readings today" : "No readings yet"} tone="primary" />
+          <StatCard icon={Activity} label={`Average Glucose · ${period}`} value={summary?.average ?? null} note={summaryNote} tone="sage" />
+          <StatCard icon={ArrowUpRight} label="Highest Reading" value={summary?.highest ?? null} note={summaryNote} tone="light" />
+          <StatCard icon={ArrowDownRight} label="Lowest Reading" value={summary?.lowest ?? null} note={summaryNote} tone="forest" />
+        </div>
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(260px,0.8fr)]">
         <div className="min-w-0">
-          {loading ? (
-            <div className="grid min-h-[350px] place-items-center rounded-2xl border border-sweety-border bg-white text-sm text-sweety-muted">
-              Loading glucose trends…
-            </div>
-          ) : (
-            <Suspense fallback={<div className="grid min-h-[350px] place-items-center rounded-2xl border border-sweety-border bg-white text-sm text-sweety-muted">Loading chart…</div>}>
-              <GlucoseChart readings={chartReadings} period={period} onPeriodChange={handlePeriodChange} />
-            </Suspense>
-          )}
+          <Suspense fallback={<div className="grid min-h-[380px] place-items-center rounded-2xl border border-sweety-border bg-white text-sm text-sweety-muted">Loading chart…</div>}>
+            <GlucoseChart
+              error={chartError}
+              loading={chartLoading}
+              onMonthChange={setSelectedMonth}
+              onRetry={() => setChartRetryCount((count) => count + 1)}
+              onYearChange={setSelectedYear}
+              readings={chartReadings}
+              selectedMonth={selectedMonth}
+              selectedYear={selectedYear}
+              showMonthYearFilter
+              subtitle="Recorded readings by date for the selected month"
+              title="Monthly glucose trends"
+              yearOptions={yearOptions}
+            />
+          </Suspense>
         </div>
         <section className="rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_3px_14px_rgba(22,58,42,0.04)]">
           <div className="mb-4">
@@ -205,13 +295,42 @@ export default function Dashboard() {
         ) : (
           <ReadingTable
             readings={recentReadings}
-            onDelete={handleDelete}
-            deletingId={deletingId}
+            onEdit={(reading) => {
+              setNotice("");
+              setEditingReading(reading);
+            }}
+            onDelete={(reading) => {
+              setDeleteError("");
+              setDeletingReading(reading);
+            }}
+            deletingId={deletePending ? deletingReading?.id : null}
             emptyTitle="Your reading history starts here"
             emptyMessage="Add your first glucose reading to see it in this list."
           />
         )}
       </section>
+
+      {editingReading && (
+        <EditReadingModal
+          key={editingReading.id}
+          reading={editingReading}
+          onClose={() => setEditingReading(null)}
+          onSave={handleSaveEdit}
+        />
+      )}
+
+      <DeleteConfirmDialog
+        reading={deletingReading}
+        pending={deletePending}
+        error={deleteError}
+        onCancel={() => {
+          if (!deletePending) {
+            setDeleteError("");
+            setDeletingReading(null);
+          }
+        }}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }
