@@ -298,3 +298,19 @@ cd client
 npm run lint
 npm run build
 ```
+
+## Notes
+
+### Assumptions
+
+- Users must register and log in to access their glucose readings.
+- Each user's glucose readings are private and accessible only to their account.
+- Blood glucose readings are stored with timestamps.
+- PostgreSQL is used as the primary database.
+- Users are responsible for entering accurate glucose readings.
+
+### Future Improvements
+
+- **Email Verification:** Implement email verification to confirm that users register with valid, accessible email addresses. This would include sending a verification link or OTP to the registered email.
+- **Doctor Role and Patient Management:** Introduce a dedicated Doctor role that allows doctors to view and monitor reports of patients assigned to them, with appropriate role-based access control.
+- **Pagination for Readings API:** Implement server-side pagination for the `GET /readings` endpoint using query parameters such as `?page=1&limit=20`. This would improve performance and make it easier to manage large reading histories.
