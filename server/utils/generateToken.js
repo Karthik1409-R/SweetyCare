@@ -3,10 +3,12 @@ import jwt from "jsonwebtoken";
 export const authCookieName = "sweety_auth";
 const tokenLifetimeSeconds = 7 * 24 * 60 * 60;
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
   path: "/",
   maxAge: tokenLifetimeSeconds * 1000,
 };
