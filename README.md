@@ -12,10 +12,11 @@ SweetyCare is a full-stack blood glucose monitoring and health-tracking web appl
 4. [Project Structure](#project-structure)
 5. [Installation](#installation)
 6. [Database Setup](#database-setup)
-7. [Environment Setup](#environment-setup)
-8. [Run Backend](#run-backend)
-9. [Run Frontend](#run-frontend)
-10. [Run Tests & Checks](#run-tests--checks)
+7. [Demo Account](#demo-account)
+8. [Environment Setup](#environment-setup)
+9. [Run Backend](#run-backend)
+10. [Run Frontend](#run-frontend)
+11. [Run Tests & Checks](#run-tests--checks)
 
 ---
 
@@ -89,7 +90,7 @@ sweety-blood-glucose-tracker/
     ├── controllers/                # Auth & readings route handlers
     ├── middleware/                 # JWT authentication guard (requireAuth)
     ├── routes/                     # Express API route definitions
-    ├── scripts/                    # Database initialization & verification scripts
+    ├── scripts/                    # Database initialization, verification & demo seed scripts
     ├── tests/                      # Unit & API integration tests (node --test + supertest)
     ├── utils/                      # JWT cookie helpers & report date calculations
     └── validators/                 # Zod request validation schemas
@@ -150,6 +151,26 @@ npm install
    cd server
    npm run db:verify
    ```
+
+---
+
+## Demo Account
+
+After completing the database setup, seed the demo account and its sample readings:
+
+```bash
+cd server
+npm run seed
+```
+
+The seed can be run repeatedly; it updates the same demo user and upserts readings by user, date, and time slot.
+
+**Demo login**
+- Email: `demo@sweetycare.com`
+- Password: `Demo@123`
+- Role: Patient (implicit; the current schema does not persist roles)
+
+Use these public demo credentials only in local or demo environments. The existing schema supports `morning_fasting`, `after_breakfast`, `after_lunch`, and `after_dinner` reading slots, not generic `Before Meal` or `Random` types. The seed uses the supported slots and does not alter the schema.
 
 ---
 
