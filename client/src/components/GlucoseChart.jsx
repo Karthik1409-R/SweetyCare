@@ -11,10 +11,10 @@ import {
 } from "recharts";
 
 const timeSlots = [
-  { key: "morning_fasting", label: "Morning fasting", color: "#15803d" },
-  { key: "after_breakfast", label: "After breakfast", color: "#0d9488" },
-  { key: "after_lunch", label: "After lunch", color: "#65a30d" },
-  { key: "after_dinner", label: "After dinner", color: "#166534" },
+  { key: "morning_fasting", label: "Morning fasting", color: "var(--theme-chart-line-one)" },
+  { key: "after_breakfast", label: "After breakfast", color: "var(--theme-chart-line-two)" },
+  { key: "after_lunch", label: "After lunch", color: "var(--theme-chart-line-three)" },
+  { key: "after_dinner", label: "After dinner", color: "var(--theme-chart-line-four)" },
 ];
 
 const slotOrder = new Map(timeSlots.map((slot, index) => [slot.key, index]));
@@ -122,7 +122,7 @@ export default function GlucoseChart({
     monthOptions.find((option) => option.value === selectedMonth)?.label || "";
 
   return (
-    <section className="rounded-2xl border border-sweety-border bg-white p-4 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:p-6">
+    <section className="rounded-2xl border border-sweety-border bg-white p-4 shadow-[0_4px_16px_rgba(15,92,69,0.04)] sm:p-6">
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
           <h2 className="m-0 font-display text-base font-bold text-sweety-forest">
@@ -138,7 +138,7 @@ export default function GlucoseChart({
             </label>
             <select
               aria-label="Select month"
-              className="h-9 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-9 rounded-xl border border-sweety-border bg-sweety-surface px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               id="chart-month-select"
               onChange={(event) => onMonthChange?.(Number(event.target.value))}
               value={selectedMonth}
@@ -155,7 +155,7 @@ export default function GlucoseChart({
             </label>
             <select
               aria-label="Select year"
-              className="h-9 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-9 rounded-xl border border-sweety-border bg-sweety-surface px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               id="chart-year-select"
               onChange={(event) => onYearChange?.(Number(event.target.value))}
               value={selectedYear}
@@ -175,8 +175,8 @@ export default function GlucoseChart({
                   aria-pressed={period === option}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                     period === option
-                      ? "bg-white text-sweety-primary shadow-sm"
-                      : "text-sweety-muted hover:text-sweety-forest"
+                      ? "bg-sweety-primary text-white shadow-sm"
+                      : "text-sweety-muted hover:text-sweety-primary"
                   }`}
                   key={option}
                   onClick={() => onPeriodChange(option)}
@@ -192,24 +192,24 @@ export default function GlucoseChart({
 
       {loading ? (
         <div
-          className="flex min-h-[280px] flex-col items-center justify-center gap-2.5 rounded-xl bg-sweety-background text-xs text-sweety-muted sm:min-h-[320px]"
+          className="flex min-h-[280px] flex-col items-center justify-center gap-2.5 rounded-xl bg-sweety-surface text-xs text-sweety-muted sm:min-h-[320px]"
           role="status"
         >
           <span
             aria-hidden="true"
-            className="size-6 animate-spin rounded-full border-2 border-sweety-primary/20 border-t-sweety-primary"
+            className="size-6 animate-spin rounded-full border-2 border-sweety-mint border-t-sweety-primary border-r-sweety-accent"
           />
           <span>Loading glucose chart…</span>
         </div>
       ) : error ? (
         <div
-          className="flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-xl border border-rose-200 bg-rose-50/70 px-5 text-center sm:min-h-[320px]"
+          className="flex min-h-[280px] flex-col items-center justify-center gap-3 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft/70 px-5 text-center sm:min-h-[320px]"
           role="alert"
         >
-          <p className="m-0 text-sm font-semibold text-rose-800">{error}</p>
+          <p className="m-0 text-sm font-semibold text-sweety-accent-text">{error}</p>
           {onRetry && (
             <button
-              className="inline-flex min-h-9 items-center rounded-xl border border-rose-200 bg-white px-4 text-xs font-bold text-rose-700 transition hover:bg-rose-50"
+              className="inline-flex min-h-9 items-center rounded-xl border border-sweety-accent-border bg-white px-4 text-xs font-bold text-sweety-accent transition hover:bg-sweety-accent-soft"
               onClick={onRetry}
               type="button"
             >
@@ -218,9 +218,9 @@ export default function GlucoseChart({
           )}
         </div>
       ) : chartData.length === 0 ? (
-        <div className="grid min-h-[280px] place-items-center rounded-xl border border-dashed border-[#cce4d1] bg-sweety-background/60 px-5 text-center sm:min-h-[320px]">
+        <div className="grid min-h-[280px] place-items-center rounded-xl border border-dashed border-sweety-border bg-sweety-surface/70 px-5 text-center sm:min-h-[320px]">
           <div>
-            <span className="mx-auto mb-3 grid size-10 place-items-center rounded-xl bg-sweety-soft text-sweety-primary">
+            <span className="mx-auto mb-3 grid size-10 place-items-center rounded-xl bg-sweety-mint text-sweety-primary">
               <CalendarDays size={19} />
             </span>
             <p className="mb-1 font-semibold text-sweety-forest">
@@ -239,18 +239,18 @@ export default function GlucoseChart({
         <div className="h-[280px] w-full sm:h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData} margin={{ top: 10, right: 14, bottom: 4, left: -10 }}>
-              <CartesianGrid stroke="#e2eee5" strokeDasharray="4 4" vertical={false} />
+              <CartesianGrid stroke="var(--theme-chart-grid)" strokeDasharray="4 4" vertical={false} />
               <XAxis
                 dataKey="label"
                 interval="preserveStartEnd"
                 minTickGap={18}
-                tick={{ fill: "#607568", fontSize: 11 }}
+                tick={{ fill: "var(--theme-chart-text)", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 width={50}
-                tick={{ fill: "#607568", fontSize: 11 }}
+                tick={{ fill: "var(--theme-chart-text)", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
                 domain={[
@@ -261,16 +261,16 @@ export default function GlucoseChart({
                   value: "mg/dL",
                   angle: -90,
                   position: "insideLeft",
-                  fill: "#607568",
+                  fill: "var(--theme-chart-text)",
                   fontSize: 10,
                 }}
               />
-              <Tooltip content={<CustomChartTooltip />} />
+              <Tooltip content={<CustomChartTooltip />} cursor={{ stroke: "var(--theme-chart-grid)" }} />
               <Legend
                 verticalAlign="bottom"
                 height={38}
                 iconType="circle"
-                wrapperStyle={{ fontSize: 11 }}
+                wrapperStyle={{ fontSize: 11, color: "var(--theme-chart-text)" }}
               />
               {timeSlots.map((slot) => (
                 <Line
@@ -281,7 +281,7 @@ export default function GlucoseChart({
                   stroke={slot.color}
                   strokeWidth={2.5}
                   dot={{ r: 3.5, strokeWidth: 0, fill: slot.color }}
-                  activeDot={{ r: 5.5, strokeWidth: 2, stroke: "#ffffff" }}
+                  activeDot={{ r: 5.5, strokeWidth: 2, stroke: "var(--theme-card)" }}
                   connectNulls
                 />
               ))}

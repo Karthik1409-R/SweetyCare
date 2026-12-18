@@ -331,11 +331,12 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <section className="overflow-hidden rounded-3xl border border-[#e0ece2] bg-gradient-to-br from-[#e7f4e9] via-[#f3f8f3] to-[#e6f1e8] p-5 sm:p-7">
+      <section className="overflow-hidden rounded-3xl border border-sweety-border bg-gradient-to-br from-sweety-soft via-sweety-card to-sweety-accent-soft/60 p-5 shadow-[0_6px_22px_rgba(15,92,69,0.05)] sm:p-7">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div className="flex items-center gap-4">
-            <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white font-display text-2xl font-extrabold text-sweety-primary shadow-sm">
+            <span className="relative grid size-16 shrink-0 place-items-center rounded-2xl bg-sweety-primary font-display text-2xl font-extrabold text-white shadow-sm">
               {savedUser?.name?.slice(0, 1).toUpperCase() || <UserRound size={28} />}
+              <span className="absolute -right-1 -top-1 size-3 rounded-full bg-sweety-accent ring-2 ring-white" />
             </span>
             <div className="min-w-0">
               <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-sweety-primary">
@@ -350,8 +351,8 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start rounded-2xl border border-[#d7e8da] bg-white/85 px-4 py-2.5 text-xs text-sweety-muted sm:self-auto">
-            <CalendarDays className="shrink-0 text-sweety-primary" size={16} />
+          <div className="flex items-center gap-2.5 self-start rounded-2xl border border-sweety-border bg-white px-4 py-2.5 text-xs text-sweety-muted shadow-sm sm:self-auto">
+            <CalendarDays className="shrink-0 text-sweety-accent" size={16} />
             <div>
               <span className="block text-[10px] font-bold uppercase tracking-wide text-sweety-subtle">
                 Member since
@@ -365,7 +366,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:items-start">
-        <aside className="rounded-2xl border border-sweety-border bg-white p-3 shadow-[0_3px_14px_rgba(22,58,42,0.04)] lg:sticky lg:top-24">
+        <aside className="rounded-2xl border border-sweety-border bg-white p-3 shadow-[0_4px_16px_rgba(15,92,69,0.04)] lg:sticky lg:top-24">
           <p className="mb-2 hidden px-3 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-sweety-subtle lg:block">
             Sections
           </p>
@@ -384,12 +385,12 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
           </nav>
           <div className="mt-3 hidden border-t border-sweety-border pt-3 lg:block">
             <button
-              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+              className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-[#b8580e] transition hover:bg-sweety-accent-soft disabled:opacity-50"
               disabled={logoutPending}
               onClick={handleLogout}
               type="button"
             >
-              <LogOut size={16} />
+              <LogOut size={16} className="text-sweety-accent" />
               <span>{logoutPending ? "Signing out…" : "Sign out"}</span>
             </button>
           </div>
@@ -421,7 +422,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="profile-name">
                     Full name
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
                     <UserRound aria-hidden="true" className="text-sweety-subtle" size={16} />
                     <input
                       className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -445,7 +446,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="profile-email">
                     Email address
                   </label>
-                  <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
                     <Mail aria-hidden="true" className="text-sweety-subtle" size={16} />
                     <input
                       className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -472,14 +473,14 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                 </p>
               )}
               {profileSuccess && (
-                <p className="m-0 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800" role="status">
+                <p className="m-0 flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-mint/60 px-3.5 py-2.5 text-xs font-semibold text-sweety-primary" role="status">
                   <CheckCircle2 size={15} /> {profileSuccess}
                 </p>
               )}
 
               <div className="flex flex-col-reverse gap-2.5 border-t border-sweety-border pt-4 sm:flex-row sm:justify-end">
                 <button
-                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-xs font-bold text-sweety-muted transition hover:bg-sweety-background disabled:opacity-50"
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-xs font-bold text-sweety-muted transition hover:bg-sweety-soft disabled:opacity-50"
                   disabled={profilePending || !profileDirty}
                   onClick={handleProfileCancel}
                   type="button"
@@ -487,7 +488,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   Cancel
                 </button>
                 <button
-                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-xs font-bold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-sweety-deep disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-xs font-bold text-white shadow-sm shadow-[#0f5c45]/15 transition hover:bg-sweety-deep disabled:cursor-not-allowed disabled:opacity-60"
                   disabled={profilePending || !profileDirty}
                   type="submit"
                 >
@@ -503,7 +504,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
             id="change-password"
           >
             <div className="mb-5 flex items-start gap-3.5">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sweety-soft text-sweety-deep">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sweety-accent-soft text-sweety-accent">
                 <KeyRound size={19} />
               </span>
               <div>
@@ -521,7 +522,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                 <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="current-password">
                   Current password
                 </label>
-                <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+                <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
                   <input
                     autoComplete="current-password"
                     className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -554,7 +555,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="new-password">
                     New password
                   </label>
-                  <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+                  <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
                     <input
                       autoComplete="new-password"
                       className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -586,7 +587,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="confirm-password">
                     Confirm new password
                   </label>
-                  <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+                  <div className="flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
                     <input
                       autoComplete="new-password"
                       className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -621,14 +622,14 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                 </p>
               )}
               {passwordSuccess && (
-                <p className="m-0 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800" role="status">
+                <p className="m-0 flex items-center gap-2 rounded-xl border border-sweety-border bg-sweety-mint/60 px-3.5 py-2.5 text-xs font-semibold text-sweety-primary" role="status">
                   <CheckCircle2 size={15} /> {passwordSuccess}
                 </p>
               )}
 
               <div className="flex flex-col-reverse gap-2.5 border-t border-sweety-border pt-4 sm:flex-row sm:justify-end">
                 <button
-                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-xs font-bold text-sweety-muted transition hover:bg-sweety-background disabled:opacity-50"
+                  className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-xs font-bold text-sweety-muted transition hover:bg-sweety-soft disabled:opacity-50"
                   disabled={passwordPending || !passwordDirty}
                   onClick={handlePasswordCancel}
                   type="button"
@@ -636,7 +637,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   Cancel
                 </button>
                 <button
-                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-xs font-bold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-sweety-deep disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-xs font-bold text-white shadow-sm shadow-[#0f5c45]/15 transition hover:bg-sweety-deep disabled:cursor-not-allowed disabled:opacity-60"
                   disabled={passwordPending || !passwordDirty}
                   type="submit"
                 >
@@ -665,7 +666,7 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
 
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#cce4d1] bg-white px-4 text-xs font-bold text-sweety-primary transition hover:bg-sweety-soft disabled:opacity-60"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sweety-border bg-white px-4 text-xs font-bold text-sweety-primary transition hover:bg-sweety-soft disabled:opacity-60"
                     disabled={sessionChecking}
                     onClick={handleCheckSession}
                     type="button"
@@ -679,12 +680,12 @@ export default function ProfileSettings({ initialSection = "profile-details" }) 
                   </button>
 
                   <button
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 text-xs font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft px-4 text-xs font-bold text-[#b8580e] transition hover:bg-[#ffe7cf] disabled:opacity-60"
                     disabled={logoutPending}
                     onClick={handleLogout}
                     type="button"
                   >
-                    <LogOut size={15} />
+                    <LogOut size={15} className="text-sweety-accent" />
                     {logoutPending ? "Signing out…" : "Log out"}
                   </button>
                 </div>

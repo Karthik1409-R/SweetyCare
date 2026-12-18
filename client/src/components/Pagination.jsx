@@ -43,8 +43,8 @@ export default function Pagination({
   const visiblePages = getVisiblePages(currentPage, totalPages);
 
   const containerClassName = embedded
-    ? "flex flex-col items-center justify-between gap-3 border-t border-sweety-border bg-sweety-background/40 px-4 py-3.5 sm:flex-row sm:px-5"
-    : "flex flex-col items-center justify-between gap-3 rounded-2xl border border-sweety-border bg-white px-4 py-3.5 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:flex-row sm:px-5";
+    ? "flex flex-col items-center justify-between gap-3 border-t border-sweety-border bg-sweety-surface/70 px-4 py-3.5 sm:flex-row sm:px-5"
+    : "flex flex-col items-center justify-between gap-3 rounded-2xl border border-sweety-border bg-white px-4 py-3.5 shadow-[0_4px_16px_rgba(15,92,69,0.04)] sm:flex-row sm:px-5";
 
   return (
     <nav aria-label="Readings pagination" className={containerClassName}>
@@ -64,7 +64,7 @@ export default function Pagination({
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         <button
           aria-label="Previous page"
-          className="inline-flex h-9 items-center gap-1 rounded-xl border border-sweety-border bg-white px-3 text-xs font-bold text-sweety-forest transition hover:border-[#cce4d1] hover:bg-sweety-soft hover:text-sweety-primary disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-9 items-center gap-1 rounded-xl border border-sweety-border bg-white px-3 text-xs font-bold text-sweety-forest transition hover:border-sweety-primary/40 hover:bg-sweety-soft hover:text-sweety-primary disabled:cursor-not-allowed disabled:opacity-45"
           disabled={disabled || currentPage <= 1}
           onClick={() => onPageChange(currentPage - 1)}
           type="button"
@@ -88,8 +88,8 @@ export default function Pagination({
               aria-label={`Page ${item}`}
               className={`grid h-9 min-w-9 place-items-center rounded-xl px-2.5 text-xs font-bold transition ${
                 item === currentPage
-                  ? "bg-sweety-primary text-white shadow-sm shadow-emerald-900/10"
-                  : "border border-sweety-border bg-white text-sweety-forest hover:border-[#cce4d1] hover:bg-sweety-soft hover:text-sweety-primary"
+                  ? "bg-sweety-primary text-white shadow-sm shadow-[#0f5c45]/20 ring-2 ring-sweety-accent/40"
+                  : "border border-sweety-border bg-white text-sweety-forest hover:border-sweety-primary/40 hover:bg-sweety-soft hover:text-sweety-primary"
               } disabled:cursor-not-allowed disabled:opacity-60`}
               disabled={disabled || item === currentPage}
               key={item}
@@ -103,7 +103,7 @@ export default function Pagination({
 
         <button
           aria-label="Next page"
-          className="inline-flex h-9 items-center gap-1 rounded-xl border border-sweety-border bg-white px-3 text-xs font-bold text-sweety-forest transition hover:border-[#cce4d1] hover:bg-sweety-soft hover:text-sweety-primary disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex h-9 items-center gap-1 rounded-xl border border-sweety-border bg-white px-3 text-xs font-bold text-sweety-forest transition hover:border-sweety-primary/40 hover:bg-sweety-soft hover:text-sweety-primary disabled:cursor-not-allowed disabled:opacity-45"
           disabled={disabled || currentPage >= totalPages}
           onClick={() => onPageChange(currentPage + 1)}
           type="button"

@@ -59,13 +59,13 @@ export default function Signin() {
       footer={<>New to SweetyCare? <Link to="/signup">Create an account</Link></>}
     >
       {success && (
-        <p className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs leading-5 text-emerald-800" role="status">
+        <p className="mb-4 rounded-xl border border-sweety-border bg-sweety-mint/60 px-3 py-2.5 text-xs font-medium leading-5 text-sweety-primary" role="status">
           {success}
         </p>
       )}
       <form className="flex flex-col" onSubmit={handleSubmit} noValidate>
         <label className="mb-1.5 text-xs font-bold text-sweety-forest" htmlFor="signin-email">Email address</label>
-        <div className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-sweety-border bg-sweety-background px-3.5 text-sweety-subtle transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+        <div className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 text-sweety-subtle transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
           <Mail size={18} aria-hidden="true" />
           <input
             autoComplete="email"
@@ -81,7 +81,7 @@ export default function Signin() {
         </div>
 
         <label className="mb-1.5 text-xs font-bold text-sweety-forest" htmlFor="signin-password">Password</label>
-        <div className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-sweety-border bg-sweety-background px-3.5 text-sweety-subtle transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+        <div className="mb-4 flex min-h-12 items-center gap-3 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 text-sweety-subtle transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
           <LockKeyhole size={18} aria-hidden="true" />
           <input
             autoComplete="current-password"
@@ -106,7 +106,7 @@ export default function Signin() {
         </div>
 
         {error && <p className="mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs leading-5 text-red-700" role="alert">{error}</p>}
-        <button className="mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sweety-primary to-[#208548] px-5 text-[13px] font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-px hover:from-sweety-deep hover:to-sweety-primary disabled:cursor-wait disabled:opacity-70" disabled={pending} type="submit">
+        <button className="mt-1 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sweety-primary to-[#157256] px-5 text-[13px] font-bold text-white shadow-lg shadow-[#0f5c45]/20 transition hover:-translate-y-px hover:from-sweety-deep hover:to-sweety-primary disabled:cursor-wait disabled:opacity-70" disabled={pending} type="submit">
           {pending ? <><span className="size-[17px] animate-spin rounded-full border-2 border-white/40 border-t-white" /> Signing in…</> : "Sign in"}
         </button>
       </form>

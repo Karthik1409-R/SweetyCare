@@ -151,7 +151,7 @@ export default function Reports() {
           </label>
 
           <button
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#cce4d1] bg-white px-4 text-sm font-bold text-sweety-primary transition hover:bg-sweety-background disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sweety-accent px-4 text-sm font-bold text-white shadow-sm shadow-[#f28c28]/25 transition hover:bg-sweety-accent-deep disabled:cursor-not-allowed disabled:opacity-50"
             disabled={loading || !report?.readings.length}
             onClick={downloadReport}
             type="button"
@@ -161,20 +161,20 @@ export default function Reports() {
         </div>
       </section>
 
-      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:flex-row sm:items-center sm:p-6">
+      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_4px_16px_rgba(15,92,69,0.04)] sm:flex-row sm:items-center sm:p-6">
         <div>
           <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-sweety-primary">
             {reportTitles[reportType]}
           </p>
           <h2 className="m-0 font-display text-lg font-bold text-sweety-forest">{rangeLabel}</h2>
         </div>
-        <p className="m-0 text-sm font-semibold text-sweety-muted">
+        <p className="m-0 rounded-full bg-sweety-soft px-3 py-1 text-xs font-bold text-sweety-primary">
           {report ? `${report.statistics.total} ${report.statistics.total === 1 ? "reading" : "readings"}` : "Selected reporting period"}
         </p>
       </section>
 
       {error && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft px-4 py-3 text-sm text-[#9a4408]" role="alert">
           <span>{error}</span>
           <button
             className="font-semibold underline"

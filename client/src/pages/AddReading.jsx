@@ -58,11 +58,11 @@ export default function AddReading() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link className="inline-flex items-center gap-2 text-xs font-bold text-sweety-muted transition hover:text-sweety-primary" to={returnTo}>
+      <Link className="inline-flex items-center gap-2 text-xs font-bold text-sweety-primary transition hover:text-sweety-accent" to={returnTo}>
         <ArrowLeft size={16} /> {returnTo === "/readings" ? "Back to readings" : "Back to dashboard"}
       </Link>
-      <section className="rounded-3xl border border-[#e0ece2] bg-gradient-to-br from-[#e7f4e9] via-[#f3f8f3] to-[#e6f1e8] p-6 sm:p-8">
-        <span className="mb-4 grid size-11 place-items-center rounded-2xl bg-white/85 text-sweety-primary">
+      <section className="rounded-3xl border border-sweety-border bg-gradient-to-br from-sweety-soft via-white to-sweety-accent-soft/60 p-6 sm:p-8">
+        <span className="mb-4 grid size-11 place-items-center rounded-2xl bg-sweety-primary text-white shadow-sm">
           <Activity size={21} />
         </span>
         <h1 className="mb-2 font-display text-2xl font-extrabold text-sweety-forest">Add a glucose reading</h1>
@@ -71,10 +71,10 @@ export default function AddReading() {
         </p>
       </section>
 
-      <form className="space-y-5 rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:p-7" noValidate onSubmit={handleSubmit}>
+      <form className="space-y-5 rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_4px_16px_rgba(15,92,69,0.04)] sm:p-7" noValidate onSubmit={handleSubmit}>
         <div>
           <label className="mb-2 block text-xs font-bold text-sweety-forest" htmlFor="reading-date">Reading date</label>
-          <div className="flex items-center gap-3 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+          <div className="flex items-center gap-3 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
             <CalendarDays aria-hidden="true" className="text-sweety-subtle" size={18} />
             <input
               className="h-12 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -93,7 +93,7 @@ export default function AddReading() {
         <div>
           <label className="mb-2 block text-xs font-bold text-sweety-forest" htmlFor="reading-slot">Time slot</label>
           <select
-            className="h-12 w-full rounded-xl border border-sweety-border bg-sweety-background px-3.5 text-sm text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+            className="h-12 w-full rounded-xl border border-sweety-border bg-sweety-soft px-3.5 text-sm text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus-within:ring-4 focus:ring-sweety-primary/10"
             disabled={pending}
             id="reading-slot"
             name="time_slot"
@@ -107,7 +107,7 @@ export default function AddReading() {
 
         <div>
           <label className="mb-2 block text-xs font-bold text-sweety-forest" htmlFor="reading-value">Glucose value</label>
-          <div className="flex items-center rounded-xl border border-sweety-border bg-sweety-background pr-4 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+          <div className="flex items-center rounded-xl border border-sweety-border bg-sweety-soft pr-4 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
             <input
               className="h-12 min-w-0 flex-1 bg-transparent px-3.5 text-sm text-sweety-forest outline-none"
               disabled={pending}
@@ -130,10 +130,10 @@ export default function AddReading() {
         {error && <p className="m-0 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs leading-5 text-rose-800" role="alert">{error}</p>}
 
         <div className="flex flex-col-reverse gap-3 border-t border-sweety-border pt-5 sm:flex-row sm:justify-end">
-          <Link className="inline-flex min-h-11 items-center justify-center rounded-xl border border-sweety-border px-5 text-sm font-bold text-sweety-muted transition hover:bg-sweety-background" to={returnTo}>
+          <Link className="inline-flex min-h-11 items-center justify-center rounded-xl border border-sweety-border px-5 text-sm font-bold text-sweety-muted transition hover:bg-sweety-soft" to={returnTo}>
             Cancel
           </Link>
-          <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-5 text-sm font-bold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-sweety-deep disabled:cursor-wait disabled:opacity-60" disabled={pending} type="submit">
+          <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sweety-accent px-5 text-sm font-bold text-white shadow-sm shadow-[#f28c28]/25 transition hover:bg-sweety-accent-deep disabled:cursor-wait disabled:opacity-60" disabled={pending} type="submit">
             {pending ? "Saving…" : <><CheckCircle2 size={17} /> Save reading</>}
           </button>
         </div>

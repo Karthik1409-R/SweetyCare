@@ -59,7 +59,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
     <div
       aria-labelledby="edit-reading-title"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-sweety-forest/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-sweety-overlay p-4 backdrop-blur-[2px]"
       onClick={(event) => {
         if (event.target === event.currentTarget && !pending) {
           onClose();
@@ -67,7 +67,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
       }}
       role="dialog"
     >
-      <div className="w-full max-w-md rounded-2xl border border-sweety-border bg-white p-5 shadow-xl sm:p-6">
+      <div className="w-full max-w-md rounded-2xl border border-sweety-border bg-white p-5 shadow-2xl sm:p-6">
         <div className="mb-5 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sweety-mint text-sweety-primary">
@@ -84,7 +84,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
           </div>
           <button
             aria-label="Close edit dialog"
-            className="grid size-9 place-items-center rounded-lg text-sweety-muted transition hover:bg-sweety-soft hover:text-sweety-forest disabled:opacity-50"
+            className="grid size-9 place-items-center rounded-lg text-sweety-muted transition hover:bg-sweety-soft hover:text-sweety-primary disabled:opacity-50"
             disabled={pending}
             onClick={onClose}
             type="button"
@@ -98,7 +98,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
             <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="edit-reading-date">
               Reading date
             </label>
-            <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-background px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+            <div className="flex items-center gap-2.5 rounded-xl border border-sweety-border bg-sweety-soft px-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
               <CalendarDays aria-hidden="true" className="text-sweety-subtle" size={17} />
               <input
                 className="h-11 min-w-0 flex-1 bg-transparent text-sm text-sweety-forest outline-none"
@@ -119,7 +119,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
               Time slot
             </label>
             <select
-              className="h-11 w-full rounded-xl border border-sweety-border bg-sweety-background px-3.5 text-sm text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-11 w-full rounded-xl border border-sweety-border bg-sweety-soft px-3.5 text-sm text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               disabled={pending}
               id="edit-reading-slot"
               name="time_slot"
@@ -139,7 +139,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
             <label className="mb-1.5 block text-xs font-bold text-sweety-forest" htmlFor="edit-reading-value">
               Glucose value
             </label>
-            <div className="flex items-center rounded-xl border border-sweety-border bg-sweety-background pr-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
+            <div className="flex items-center rounded-xl border border-sweety-border bg-sweety-soft pr-3.5 transition focus-within:border-sweety-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-sweety-primary/10">
               <input
                 className="h-11 min-w-0 flex-1 bg-transparent px-3.5 text-sm text-sweety-forest outline-none"
                 disabled={pending}
@@ -169,7 +169,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
 
           <div className="flex flex-col-reverse gap-2.5 border-t border-sweety-border pt-4 sm:flex-row sm:justify-end">
             <button
-              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-sm font-bold text-sweety-muted transition hover:bg-sweety-background disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-sm font-bold text-sweety-muted transition hover:bg-sweety-soft disabled:opacity-50"
               disabled={pending}
               onClick={onClose}
               type="button"
@@ -177,7 +177,7 @@ export default function EditReadingModal({ reading, onClose, onSave }) {
               Cancel
             </button>
             <button
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-sm font-bold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-sweety-deep disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-sm font-bold text-white shadow-sm shadow-[#0f5c45]/15 transition hover:bg-sweety-deep disabled:cursor-wait disabled:opacity-60"
               disabled={pending}
               type="submit"
             >

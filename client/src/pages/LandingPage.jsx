@@ -23,7 +23,7 @@ export default function LandingPage() {
   }, [loading, refreshSession]);
 
   return (
-    <div className="min-h-screen overflow-hidden bg-sweety-background text-sweety-forest">
+    <div className="min-h-screen overflow-hidden bg-white text-sweety-forest">
       <Navbar user={user} loading={loading} onLogout={logout} />
       <main className="pt-[72px]">
         <HeroSection user={user} />

@@ -15,9 +15,9 @@ export default function ReadingTable({
 
   if (readings.length === 0) {
     return (
-      <div className="grid min-h-52 place-items-center rounded-2xl border border-dashed border-[#cce4d1] bg-white px-5 py-8 text-center">
+      <div className="grid min-h-52 place-items-center rounded-2xl border border-dashed border-sweety-border bg-white px-5 py-8 text-center">
         <div>
-          <span className="mx-auto mb-3 grid size-11 place-items-center rounded-2xl bg-sweety-soft text-sweety-primary">
+          <span className="mx-auto mb-3 grid size-11 place-items-center rounded-2xl bg-sweety-mint text-sweety-primary">
             <CalendarDays size={20} />
           </span>
           <p className="mb-1 font-semibold text-sweety-forest">{emptyTitle}</p>
@@ -29,11 +29,11 @@ export default function ReadingTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-sweety-border bg-white shadow-[0_3px_14px_rgba(22,58,42,0.04)]">
+    <div className="overflow-hidden rounded-2xl border border-sweety-border bg-white shadow-[0_4px_16px_rgba(15,92,69,0.04)]">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[540px] border-collapse text-left">
           <thead className="bg-sweety-soft">
-            <tr className="text-[10px] font-bold uppercase tracking-wider text-sweety-muted">
+            <tr className="text-[10px] font-bold uppercase tracking-wider text-sweety-primary">
               <th className="px-5 py-3.5">Date</th>
               <th className="px-5 py-3.5">Time slot</th>
               <th className="px-5 py-3.5">Glucose</th>
@@ -47,7 +47,7 @@ export default function ReadingTable({
 
               return (
                 <tr
-                  className="text-sm text-sweety-forest transition hover:bg-sweety-background"
+                  className="text-sm text-sweety-forest transition hover:bg-sweety-surface"
                   data-reading-id={reading.id}
                   key={reading.id}
                 >
@@ -63,7 +63,7 @@ export default function ReadingTable({
                         {onEdit && (
                           <button
                             aria-label={`Edit ${slotLabel} from ${dateLabel}`}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-sweety-border bg-white px-2.5 text-xs font-semibold text-sweety-forest transition hover:border-[#cce4d1] hover:bg-sweety-soft hover:text-sweety-primary"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-sweety-border bg-white px-2.5 text-xs font-semibold text-sweety-primary transition hover:border-sweety-primary/40 hover:bg-sweety-mint"
                             onClick={() => onEdit(reading)}
                             type="button"
                           >
@@ -74,12 +74,12 @@ export default function ReadingTable({
                         {onDelete && (
                           <button
                             aria-label={`Delete ${slotLabel} from ${dateLabel}`}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-200/80 bg-white px-2.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 disabled:opacity-50"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-sweety-accent-border bg-white px-2.5 text-xs font-semibold text-[#b8580e] transition hover:bg-sweety-accent-soft disabled:opacity-50"
                             disabled={deletingId === reading.id}
                             onClick={() => onDelete(reading)}
                             type="button"
                           >
-                            <Trash2 size={13} />
+                            <Trash2 size={13} className="text-sweety-accent" />
                             <span>Delete</span>
                           </button>
                         )}

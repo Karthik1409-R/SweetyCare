@@ -31,7 +31,7 @@ export default function DeleteConfirmDialog({
     <div
       aria-labelledby="delete-reading-title"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-sweety-forest/40 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-sweety-overlay p-4 backdrop-blur-[2px]"
       onClick={(event) => {
         if (event.target === event.currentTarget && !pending) {
           onCancel();
@@ -39,10 +39,10 @@ export default function DeleteConfirmDialog({
       }}
       role="dialog"
     >
-      <div className="w-full max-w-md rounded-2xl border border-sweety-border bg-white p-5 shadow-xl sm:p-6">
+      <div className="w-full max-w-md rounded-2xl border border-sweety-border bg-white p-5 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sweety-accent-soft text-sweety-accent">
               <AlertTriangle size={19} />
             </span>
             <div>
@@ -56,7 +56,7 @@ export default function DeleteConfirmDialog({
           </div>
           <button
             aria-label="Close delete confirmation"
-            className="grid size-9 place-items-center rounded-lg text-sweety-muted transition hover:bg-sweety-soft hover:text-sweety-forest disabled:opacity-50"
+            className="grid size-9 place-items-center rounded-lg text-sweety-muted transition hover:bg-sweety-soft hover:text-sweety-primary disabled:opacity-50"
             disabled={pending}
             onClick={onCancel}
             type="button"
@@ -65,7 +65,7 @@ export default function DeleteConfirmDialog({
           </button>
         </div>
 
-        <div className="mb-4 rounded-xl border border-sweety-border bg-sweety-background p-3.5 text-xs text-sweety-forest">
+        <div className="mb-4 rounded-xl border border-sweety-border bg-sweety-surface p-3.5 text-xs text-sweety-forest">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-sweety-muted">{dateLabel}</span>
             <span className="font-bold text-sweety-forest">
@@ -87,7 +87,7 @@ export default function DeleteConfirmDialog({
 
         <div className="flex flex-col-reverse gap-2.5 border-t border-sweety-border pt-4 sm:flex-row sm:justify-end">
           <button
-            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-sm font-bold text-sweety-muted transition hover:bg-sweety-background disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-xl border border-sweety-border px-4 text-sm font-bold text-sweety-muted transition hover:bg-sweety-soft disabled:opacity-50"
             disabled={pending}
             onClick={onCancel}
             type="button"
@@ -95,7 +95,7 @@ export default function DeleteConfirmDialog({
             Cancel
           </button>
           <button
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-sweety-accent px-4 text-sm font-bold text-white shadow-sm transition hover:bg-sweety-accent-deep disabled:cursor-wait disabled:opacity-60"
             disabled={pending}
             onClick={onConfirm}
             type="button"

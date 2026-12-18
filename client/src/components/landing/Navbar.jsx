@@ -12,6 +12,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import Brand from "./Brand.jsx";
 import { sectionLinks } from "./content.js";
+import ThemeToggle from "../ThemeToggle.jsx";
 
 const navTransition = { duration: 0.22, ease: [0.22, 1, 0.36, 1] };
 
@@ -19,7 +20,7 @@ function SectionNavigation({ mobile = false, onNavigate, isAuthenticated = false
   return (
     <>
       <motion.a
-        className={`${mobile ? "block rounded-lg px-3 py-3" : "inline-block py-1"} text-sm font-semibold text-[#315241] transition-colors hover:text-emerald-700`}
+        className={`${mobile ? "block rounded-xl px-3 py-3" : "inline-block py-1"} text-sm font-semibold text-sweety-forest transition-colors hover:text-sweety-primary`}
         href="#hero"
         onClick={onNavigate}
         whileHover={mobile ? undefined : { y: -1 }}
@@ -29,7 +30,7 @@ function SectionNavigation({ mobile = false, onNavigate, isAuthenticated = false
       </motion.a>
       {sectionLinks.map((item) => (
         <motion.a
-          className={`${mobile ? "block rounded-lg px-3 py-3" : "inline-block py-1"} text-sm font-semibold text-[#55705f] transition-colors hover:text-emerald-700`}
+          className={`${mobile ? "block rounded-xl px-3 py-3" : "inline-block py-1"} text-sm font-semibold text-sweety-muted transition-colors hover:text-sweety-primary`}
           href={item.href}
           key={item.href}
           onClick={onNavigate}
@@ -46,7 +47,7 @@ function SectionNavigation({ mobile = false, onNavigate, isAuthenticated = false
           whileTap={{ scale: 0.98 }}
         >
           <Link
-            className={`${mobile ? "flex items-center gap-2 rounded-lg px-3 py-3" : "inline-flex items-center gap-1.5 py-1"} text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-900`}
+            className={`${mobile ? "flex items-center gap-2 rounded-xl px-3 py-3" : "inline-flex items-center gap-1.5 py-1"} text-sm font-semibold text-sweety-primary transition-colors hover:text-sweety-deep`}
             onClick={onNavigate}
             to="/dashboard"
           >
@@ -125,8 +126,8 @@ export default function Navbar({ user, loading = false, onLogout }) {
     <MotionConfig reducedMotion="user">
       <motion.header
         animate={{ opacity: 1, y: 0 }}
-        className={`fixed inset-x-0 top-0 z-50 w-full border-b border-[#e2eee5] bg-white/95 backdrop-blur-xl transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_8px_24px_rgba(22,58,42,0.08)]" : "shadow-none"
+        className={`fixed inset-x-0 top-0 z-50 w-full border-b border-sweety-border bg-white/95 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_10px_28px_rgba(15,92,69,0.08)]" : "shadow-none"
         }`}
         initial={{ opacity: 0, y: -10 }}
         transition={navTransition}
@@ -140,7 +141,8 @@ export default function Navbar({ user, loading = false, onLogout }) {
             <SectionNavigation isAuthenticated={isAuthenticated} />
           </nav>
 
-          <div className="hidden min-w-[210px] shrink-0 items-center justify-end gap-2.5 lg:flex">
+          <div className="hidden min-w-[250px] shrink-0 items-center justify-end gap-2.5 lg:flex">
+            <ThemeToggle />
             <AnimatePresence initial={false} mode="wait">
               {loading ? (
                 <motion.div
@@ -154,7 +156,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
                   transition={{ duration: 0.15 }}
                 >
                   <span className="h-9 w-20 animate-pulse rounded-xl bg-sweety-soft" />
-                  <span className="h-9 w-24 animate-pulse rounded-xl bg-sweety-mint/60" />
+                  <span className="h-9 w-24 animate-pulse rounded-xl bg-sweety-accent-soft" />
                 </motion.div>
               ) : isAuthenticated ? (
                 <motion.div
@@ -169,14 +171,15 @@ export default function Navbar({ user, loading = false, onLogout }) {
                   <motion.button
                     aria-expanded={dropdownOpen}
                     aria-haspopup="menu"
-                    className="inline-flex items-center gap-2.5 rounded-xl border border-[#cfe2d2] bg-white px-3 py-1.5 text-sm font-bold text-[#163a2a] shadow-sm transition-colors hover:border-emerald-300 hover:bg-sweety-soft/80"
+                    className="inline-flex items-center gap-2.5 rounded-xl border border-sweety-border bg-white px-3 py-1.5 text-sm font-bold text-sweety-forest shadow-sm transition-colors hover:border-sweety-primary/40 hover:bg-sweety-soft"
                     onClick={() => setDropdownOpen((open) => !open)}
                     type="button"
                     whileHover={{ y: -1 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <span className="grid size-7 place-items-center rounded-lg bg-sweety-mint text-xs font-extrabold text-sweety-primary">
+                    <span className="relative grid size-7 place-items-center rounded-lg bg-sweety-primary text-xs font-extrabold text-white">
                       {userInitial}
+                      <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-sweety-accent ring-2 ring-white" />
                     </span>
                     <span className="max-w-[140px] truncate">{user?.name || "Account"}</span>
                     <motion.span
@@ -193,13 +196,13 @@ export default function Navbar({ user, loading = false, onLogout }) {
                       <motion.div
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         aria-label="Account menu"
-                        className="absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-2xl border border-[#e2eee5] bg-white p-1.5 shadow-[0_16px_36px_rgba(22,58,42,0.12)]"
+                        className="absolute right-0 mt-2 w-60 origin-top-right overflow-hidden rounded-2xl border border-sweety-border bg-white p-1.5 shadow-[0_18px_40px_rgba(15,92,69,0.14)]"
                         exit={{ opacity: 0, y: -6, scale: 0.97 }}
                         initial={{ opacity: 0, y: -6, scale: 0.97 }}
                         role="menu"
                         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <div className="mb-1 border-b border-[#e2eee5] px-3 py-2.5">
+                        <div className="mb-1 border-b border-sweety-border px-3 py-2.5">
                           <p className="m-0 truncate text-xs font-bold text-sweety-forest">
                             {user?.name}
                           </p>
@@ -228,16 +231,16 @@ export default function Navbar({ user, loading = false, onLogout }) {
                           <span>Dashboard</span>
                         </Link>
 
-                        <div className="my-1 border-t border-[#e2eee5]" />
+                        <div className="my-1 border-t border-sweety-border" />
 
                         <button
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-rose-700 transition-colors hover:bg-rose-50 disabled:cursor-wait disabled:opacity-60"
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#b8580e] transition-colors hover:bg-sweety-accent-soft disabled:cursor-wait disabled:opacity-60"
                           disabled={loggingOut}
                           onClick={handleLogout}
                           role="menuitem"
                           type="button"
                         >
-                          <LogOut size={16} />
+                          <LogOut size={16} className="text-sweety-accent" />
                           <span>{loggingOut ? "Logging out…" : "Logout"}</span>
                         </button>
                       </motion.div>
@@ -255,7 +258,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
                 >
                   <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}>
                     <Link
-                      className="inline-block rounded-xl px-4 py-2.5 text-sm font-bold text-[#315241] transition-colors hover:bg-emerald-50 hover:text-emerald-800"
+                      className="inline-block rounded-xl px-4 py-2.5 text-sm font-bold text-sweety-primary transition-colors hover:bg-sweety-soft hover:text-sweety-deep"
                       to="/signin"
                     >
                       Sign In
@@ -264,7 +267,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
 
                   <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.98 }}>
                     <Link
-                      className="inline-flex items-center gap-2 rounded-xl bg-sweety-primary px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#126b33]"
+                      className="inline-flex items-center gap-2 rounded-xl bg-sweety-accent px-4 py-2.5 text-sm font-bold text-white shadow-sm shadow-[#f28c28]/25 transition-colors hover:bg-sweety-accent-deep"
                       to="/signup"
                     >
                       <span>Get Started</span>
@@ -276,16 +279,19 @@ export default function Navbar({ user, loading = false, onLogout }) {
             </AnimatePresence>
           </div>
 
-          <motion.button
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="grid size-10 place-items-center rounded-xl border border-[#e2eee5] text-[#315241] transition-colors hover:bg-emerald-50 lg:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-            type="button"
-            whileTap={{ scale: 0.95 }}
-          >
-            {menuOpen ? <X size={19} /> : <Menu size={19} />}
-          </motion.button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <motion.button
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="grid size-10 place-items-center rounded-xl border border-sweety-border text-sweety-primary transition-colors hover:bg-sweety-soft"
+              onClick={() => setMenuOpen((open) => !open)}
+              type="button"
+              whileTap={{ scale: 0.95 }}
+            >
+              {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            </motion.button>
+          </div>
         </div>
 
         <AnimatePresence>
@@ -293,7 +299,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
             <motion.nav
               animate={{ opacity: 1, height: "auto" }}
               aria-label="Mobile navigation"
-              className="overflow-hidden border-t border-[#e2eee5] bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
+              className="overflow-hidden border-t border-sweety-border bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
               exit={{ opacity: 0, height: 0 }}
               initial={{ opacity: 0, height: 0 }}
               transition={navTransition}
@@ -306,11 +312,11 @@ export default function Navbar({ user, loading = false, onLogout }) {
                 />
               </div>
               {!loading && (
-                <div className="mt-3 border-t border-[#e2eee5] pt-4">
+                <div className="mt-3 border-t border-sweety-border pt-4">
                   {isAuthenticated ? (
                     <div className="space-y-2.5">
-                      <div className="flex items-center gap-2.5 rounded-xl bg-sweety-background px-3 py-2.5">
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sweety-mint text-xs font-extrabold text-sweety-primary">
+                      <div className="flex items-center gap-2.5 rounded-xl bg-sweety-soft px-3 py-2.5">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-sweety-primary text-xs font-extrabold text-white">
                           {userInitial}
                         </span>
                         <div className="min-w-0">
@@ -324,7 +330,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <Link
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-sweety-soft/60 px-3 py-3 text-center text-sm font-bold text-emerald-900 transition-colors hover:bg-sweety-mint"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sweety-border bg-white px-3 py-3 text-center text-sm font-bold text-sweety-primary transition-colors hover:bg-sweety-mint"
                           onClick={closeMenus}
                           to="/profile"
                         >
@@ -332,7 +338,7 @@ export default function Navbar({ user, loading = false, onLogout }) {
                           <span>Profile</span>
                         </Link>
                         <button
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-sweety-primary px-3 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#126b33] disabled:opacity-60"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-sweety-primary px-3 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-sweety-deep disabled:opacity-60"
                           disabled={loggingOut}
                           onClick={handleLogout}
                           type="button"
@@ -345,14 +351,14 @@ export default function Navbar({ user, loading = false, onLogout }) {
                   ) : (
                     <div className="grid grid-cols-2 gap-2">
                       <Link
-                        className="rounded-xl border border-emerald-200 px-3 py-3 text-center text-sm font-bold text-emerald-800 transition-colors hover:bg-emerald-50"
+                        className="rounded-xl border border-sweety-border px-3 py-3 text-center text-sm font-bold text-sweety-primary transition-colors hover:bg-sweety-soft"
                         onClick={closeMenus}
                         to="/signin"
                       >
                         Sign In
                       </Link>
                       <Link
-                        className="rounded-xl bg-sweety-primary px-3 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-[#126b33]"
+                        className="rounded-xl bg-sweety-accent px-3 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-sweety-accent-deep"
                         onClick={closeMenus}
                         to="/signup"
                       >

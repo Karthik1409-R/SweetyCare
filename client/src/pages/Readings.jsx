@@ -128,7 +128,7 @@ export default function Readings() {
           </p>
         </div>
         <Link
-          className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-sweety-primary px-4 text-sm font-bold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-sweety-deep sm:self-auto"
+          className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-xl bg-sweety-accent px-4 text-sm font-bold text-white shadow-sm shadow-[#f28c28]/25 transition hover:bg-sweety-accent-deep sm:self-auto"
           state={{ from: "/readings" }}
           to="/readings/add"
         >
@@ -138,13 +138,13 @@ export default function Readings() {
 
       <section
         aria-label="Filter readings"
-        className="rounded-2xl border border-sweety-border bg-white p-4 shadow-[0_3px_14px_rgba(22,58,42,0.04)] sm:p-5"
+        className="rounded-2xl border border-sweety-border bg-white p-4 shadow-[0_4px_16px_rgba(15,92,69,0.04)] sm:p-5"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(150px,1fr)_minmax(165px,1fr)_minmax(175px,1fr)_auto] lg:items-end">
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-sweety-muted" htmlFor="filter-period">
             Period
             <select
-              className="h-10 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-10 rounded-xl border border-sweety-border bg-sweety-surface px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               id="filter-period"
               onChange={(event) => {
                 setPeriod(event.target.value);
@@ -161,7 +161,7 @@ export default function Readings() {
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-sweety-muted" htmlFor="filter-date">
             Specific date
             <input
-              className="h-10 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-10 rounded-xl border border-sweety-border bg-sweety-surface px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               id="filter-date"
               max={getLocalToday()}
               onChange={(event) => {
@@ -176,7 +176,7 @@ export default function Readings() {
           <label className="flex flex-col gap-1.5 text-xs font-semibold text-sweety-muted" htmlFor="filter-slot">
             Time slot
             <select
-              className="h-10 rounded-xl border border-sweety-border bg-sweety-background px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
+              className="h-10 rounded-xl border border-sweety-border bg-sweety-surface px-3 text-xs font-semibold text-sweety-forest outline-none transition focus:border-sweety-primary focus:bg-white focus:ring-4 focus:ring-sweety-primary/10"
               id="filter-slot"
               onChange={(event) => {
                 setTimeSlot(event.target.value);
@@ -195,7 +195,7 @@ export default function Readings() {
 
           {hasActiveFilters && (
             <button
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-sweety-border bg-white px-3.5 text-xs font-bold text-sweety-muted transition hover:bg-sweety-soft hover:text-sweety-primary"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft px-3.5 text-xs font-bold text-[#b8580e] transition hover:bg-[#ffe7cf]"
               onClick={clearFilters}
               type="button"
             >
@@ -215,7 +215,7 @@ export default function Readings() {
       </div>
 
       {error && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft px-4 py-3 text-sm text-[#9a4408]" role="alert">
           <span>{error}</span>
           <button
             className="font-semibold underline"
@@ -228,11 +228,11 @@ export default function Readings() {
       )}
 
       {notice && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-sweety-border bg-sweety-mint/60 px-4 py-3 text-sm font-medium text-sweety-primary" role="status">
           <span>{notice}</span>
           <button
             aria-label="Dismiss message"
-            className="grid size-7 place-items-center rounded-lg text-emerald-700 transition hover:bg-emerald-100"
+            className="grid size-7 place-items-center rounded-lg text-sweety-primary transition hover:bg-sweety-mint"
             onClick={() => setNotice("")}
             type="button"
           >
@@ -274,7 +274,7 @@ export default function Readings() {
               </button>
             ) : (
               <Link
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-sweety-primary px-3.5 text-xs font-bold text-white transition hover:bg-sweety-deep"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-sweety-accent px-3.5 text-xs font-bold text-white transition hover:bg-sweety-accent-deep"
                 state={{ from: "/readings" }}
                 to="/readings/add"
               >

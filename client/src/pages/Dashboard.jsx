@@ -20,8 +20,8 @@ const GlucoseChart = lazy(() => import("../components/GlucoseChart.jsx"));
 const quickSlots = [
   { label: "Morning fasting", slot: "morning_fasting", style: "bg-sweety-mint text-sweety-primary" },
   { label: "After breakfast", slot: "after_breakfast", style: "bg-sweety-soft text-sweety-deep" },
-  { label: "After lunch", slot: "after_lunch", style: "bg-[#e6f0e9] text-sweety-forest" },
-  { label: "After dinner", slot: "after_dinner", style: "bg-[#f0f7f1] text-[#4f805b]" },
+  { label: "After lunch", slot: "after_lunch", style: "bg-sweety-accent-soft text-sweety-accent" },
+  { label: "After dinner", slot: "after_dinner", style: "bg-sweety-primary text-white" },
 ];
 
 export default function Dashboard() {
@@ -169,22 +169,22 @@ export default function Dashboard() {
   return (
     <div className="space-y-7">
       {notice && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-sweety-border bg-sweety-mint/60 px-4 py-3 text-sm font-medium text-sweety-primary" role="status">
           <span>{notice}</span>
-          <button aria-label="Dismiss message" className="text-emerald-700" onClick={() => setNotice("")} type="button">×</button>
+          <button aria-label="Dismiss message" className="text-sweety-primary" onClick={() => setNotice("")} type="button">×</button>
         </div>
       )}
       {error && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sweety-accent-border bg-sweety-accent-soft px-4 py-3 text-sm text-[#9a4408]" role="alert">
           <span>{error}</span>
           <button className="font-semibold underline" onClick={() => setRefreshCount((count) => count + 1)} type="button">Retry</button>
         </div>
       )}
 
-      <section className="flex flex-col justify-between gap-5 rounded-3xl border border-[#e0ece2] bg-gradient-to-br from-[#e7f4e9] via-[#f3f8f3] to-[#e6f1e8] p-5 sm:flex-row sm:items-center sm:p-7 lg:p-8">
+      <section className="flex flex-col justify-between gap-5 rounded-3xl border border-sweety-border bg-gradient-to-br from-sweety-soft via-sweety-card to-sweety-accent-soft/60 p-5 shadow-[0_6px_22px_rgba(15,92,69,0.05)] sm:flex-row sm:items-center sm:p-7 lg:p-8">
         <div>
           <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-sweety-primary">
-            <CalendarDays size={15} /> {today}
+            <CalendarDays className="text-sweety-accent" size={15} /> {today}
           </p>
           <h1 className="mb-2 font-display text-2xl font-extrabold tracking-tight text-sweety-forest sm:text-3xl">
             Welcome back, {user?.name}!
@@ -192,10 +192,10 @@ export default function Dashboard() {
           <p className="m-0 text-sm text-sweety-muted">Take control of your health, one reading at a time.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sweety-primary px-4 text-sm font-bold text-white shadow-md shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:bg-sweety-deep" to="/readings/add">
+          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-sweety-accent px-4 text-sm font-bold text-white shadow-md shadow-[#f28c28]/25 transition hover:-translate-y-0.5 hover:bg-sweety-accent-deep" to="/readings/add">
             <Plus size={18} /> Add New Reading
           </Link>
-          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#cfe2d2] bg-white/85 px-4 text-sm font-bold text-sweety-deep transition hover:bg-white" to="/reports">
+          <Link className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-sweety-primary/25 bg-white px-4 text-sm font-bold text-sweety-primary transition hover:border-sweety-primary hover:bg-sweety-soft" to="/reports">
             <Activity size={17} /> View Reports
           </Link>
         </div>
@@ -204,14 +204,14 @@ export default function Dashboard() {
       <section aria-label="Glucose summary" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="m-0 font-display text-sm font-bold text-sweety-forest">Summary overview</h2>
-          <div className="flex rounded-xl bg-sweety-soft p-1" aria-label="Summary period">
+          <div className="flex rounded-xl border border-sweety-border bg-white p-1" aria-label="Summary period">
             {["week", "month"].map((option) => (
               <button
                 aria-pressed={period === option}
                 className={`rounded-lg px-3 py-1 text-xs font-semibold capitalize transition ${
                   period === option
-                    ? "bg-white text-sweety-primary shadow-sm"
-                    : "text-sweety-muted hover:text-sweety-forest"
+                    ? "bg-sweety-primary text-white shadow-sm"
+                    : "text-sweety-muted hover:text-sweety-primary"
                 }`}
                 key={option}
                 onClick={() => setPeriod(option)}
@@ -249,7 +249,7 @@ export default function Dashboard() {
             />
           </Suspense>
         </div>
-        <section className="rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_3px_14px_rgba(22,58,42,0.04)]">
+        <section className="rounded-2xl border border-sweety-border bg-white p-5 shadow-[0_4px_16px_rgba(15,92,69,0.04)]">
           <div className="mb-4">
             <h2 className="m-0 font-display text-base font-bold text-sweety-forest">Quick actions</h2>
             <p className="mb-0 mt-1 text-xs text-sweety-muted">Log a reading for a time slot</p>
@@ -257,7 +257,7 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-1">
             {quickSlots.map((item) => (
               <Link
-                className="flex items-center gap-3 rounded-xl border border-sweety-border p-3 text-xs font-semibold text-sweety-forest transition hover:border-[#cce4d1] hover:bg-sweety-background"
+                className="flex items-center gap-3 rounded-xl border border-sweety-border p-3 text-xs font-semibold text-sweety-forest transition hover:border-sweety-primary/35 hover:bg-sweety-surface"
                 key={item.slot}
                 to={`/readings/add?slot=${item.slot}`}
               >
@@ -265,13 +265,13 @@ export default function Dashboard() {
                   <Clock3 size={17} />
                 </span>
                 <span>{item.label}</span>
-                <Plus className="ml-auto text-sweety-subtle" size={16} />
+                <Plus className="ml-auto text-sweety-accent" size={16} />
               </Link>
             ))}
-            <Link className="flex items-center justify-center gap-2 rounded-xl bg-sweety-background p-3 text-xs font-bold text-sweety-muted transition hover:bg-sweety-mint hover:text-sweety-primary" to="/readings">
+            <Link className="flex items-center justify-center gap-2 rounded-xl bg-sweety-soft p-3 text-xs font-bold text-sweety-primary transition hover:bg-sweety-mint" to="/readings">
               View all readings
             </Link>
-            <Link className="flex items-center justify-center gap-2 rounded-xl bg-sweety-background p-3 text-xs font-bold text-sweety-muted transition hover:bg-sweety-mint hover:text-sweety-primary" to="/reports">
+            <Link className="flex items-center justify-center gap-2 rounded-xl bg-sweety-soft p-3 text-xs font-bold text-sweety-primary transition hover:bg-sweety-mint" to="/reports">
               <Activity size={16} /> Generate reports
             </Link>
           </div>

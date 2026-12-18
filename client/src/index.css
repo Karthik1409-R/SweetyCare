@@ -4,16 +4,82 @@
 @theme {
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Manrope", "DM Sans", sans-serif;
-  --color-sweety-primary: #15803d;
-  --color-sweety-sage: #86a98c;
-  --color-sweety-mint: #dcfce7;
-  --color-sweety-background: #f8faf8;
-  --color-sweety-forest: #163a2a;
-  --color-sweety-border: #e2eee5;
-  --color-sweety-soft: #eef5ef;
-  --color-sweety-muted: #607568;
-  --color-sweety-subtle: #8b9b8e;
-  --color-sweety-deep: #126b33;
+  --color-sweety-primary: #0f5c45;
+  --color-sweety-deep: #0b4634;
+  --color-sweety-sage: var(--theme-green-light);
+  --color-sweety-mint: var(--theme-green-soft);
+  --color-sweety-background: var(--theme-background);
+  --color-sweety-surface: var(--theme-surface);
+  --color-sweety-card: var(--theme-card);
+  --color-sweety-forest: var(--theme-text);
+  --color-sweety-border: var(--theme-border);
+  --color-sweety-soft: var(--theme-soft);
+  --color-sweety-muted: var(--theme-text-secondary);
+  --color-sweety-subtle: var(--theme-text-subtle);
+  --color-sweety-accent: #f28c28;
+  --color-sweety-accent-deep: #d97719;
+  --color-sweety-accent-soft: var(--theme-accent-soft);
+  --color-sweety-accent-border: var(--theme-accent-border);
+  --color-sweety-accent-text: var(--theme-accent-text);
+  --color-sweety-overlay: var(--theme-overlay);
+}
+
+:root {
+  color-scheme: light;
+  --theme-background: #ffffff;
+  --theme-surface: #f7faf8;
+  --theme-card: #ffffff;
+  --theme-text: #17251f;
+  --theme-text-secondary: #64736b;
+  --theme-text-subtle: #788f87;
+  --theme-border: #e3eae5;
+  --theme-soft: #f2f7f5;
+  --theme-green-light: #4b8b77;
+  --theme-green-soft: #e6f3ee;
+  --theme-primary-text: #0f5c45;
+  --theme-deep-text: #0b4634;
+  --theme-heading-green: #0f5c45;
+  --theme-heading-mid: #197a5c;
+  --theme-accent-soft: #fff4e8;
+  --theme-accent-border: #fad7b3;
+  --theme-accent-text: #9a4408;
+  --theme-overlay: rgb(12 46 36 / 40%);
+  --theme-chart-grid: #e3eae5;
+  --theme-chart-text: #64736b;
+  --theme-chart-line-one: #0f5c45;
+  --theme-chart-line-two: #2d7d63;
+  --theme-chart-line-three: #f28c28;
+  --theme-chart-line-four: #0b4634;
+  --theme-shadow: rgb(15 92 69 / 8%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-background: #101b17;
+  --theme-surface: #172720;
+  --theme-card: #1d3027;
+  --theme-text: #ffffff;
+  --theme-text-secondary: #b5c5bc;
+  --theme-text-subtle: #93a69b;
+  --theme-border: #30483c;
+  --theme-soft: #20362b;
+  --theme-green-light: #39a77d;
+  --theme-green-soft: #234537;
+  --theme-primary-text: #39a77d;
+  --theme-deep-text: #39a77d;
+  --theme-heading-green: #39a77d;
+  --theme-heading-mid: #75cba8;
+  --theme-accent-soft: #3a2a19;
+  --theme-accent-border: #73512f;
+  --theme-accent-text: #ffc078;
+  --theme-overlay: rgb(3 10 7 / 70%);
+  --theme-chart-grid: #30483c;
+  --theme-chart-text: #b5c5bc;
+  --theme-chart-line-one: #39a77d;
+  --theme-chart-line-two: #75cba8;
+  --theme-chart-line-three: #f28c28;
+  --theme-chart-line-four: #97e3c2;
+  --theme-shadow: rgb(0 0 0 / 18%);
 }
 
 @keyframes float {
@@ -39,8 +105,8 @@
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
-    color: var(--color-sweety-forest);
-    background: var(--color-sweety-background);
+    color: var(--theme-text);
+    background: var(--theme-background);
     font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -49,7 +115,8 @@
   }
 
   button,
-  input {
+  input,
+  select {
     font: inherit;
   }
 
@@ -60,13 +127,99 @@
 
   button:focus-visible,
   a:focus-visible,
-  input:focus-visible {
-    outline: 3px solid rgba(21, 128, 61, 0.3);
-    outline-offset: 3px;
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--theme-primary-text) 32%, transparent);
+    outline-offset: 2px;
   }
 
   ::selection {
     color: #fff;
-    background: #15803d;
+    background: #0f5c45;
   }
+}
+
+@layer utilities {
+  html[data-theme="dark"] .bg-white {
+    background-color: var(--theme-card);
+  }
+
+  html[data-theme="dark"] [class~="bg-white/95"] {
+    background-color: color-mix(in srgb, var(--theme-card) 95%, transparent);
+  }
+
+  html[data-theme="dark"] .text-sweety-primary {
+    color: var(--theme-primary-text);
+  }
+
+  html[data-theme="dark"] .text-sweety-deep,
+  html[data-theme="dark"] .text-sweety-sage {
+    color: var(--theme-deep-text);
+  }
+
+  html[data-theme="dark"] .ring-white {
+    --tw-ring-color: var(--theme-card);
+  }
+
+  html[data-theme="dark"] .border-white {
+    border-color: var(--theme-border);
+  }
+
+  html[data-theme="dark"] [class~="text-[#9a4408]"],
+  html[data-theme="dark"] [class~="text-[#b8580e]"] {
+    color: var(--theme-accent-text);
+  }
+
+  html[data-theme="dark"] [class~="bg-[#ffe7cf]"] {
+    background-color: var(--theme-accent-soft);
+  }
+
+  html[data-theme="dark"] .bg-rose-50 {
+    background-color: #3c2524;
+  }
+
+  html[data-theme="dark"] .border-rose-200 {
+    border-color: #75413e;
+  }
+
+  html[data-theme="dark"] .text-rose-800 {
+    color: #ffc1ba;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  body * {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+}
+
+.theme-auth-background {
+  background-image:
+    radial-gradient(circle at 8% 10%, color-mix(in srgb, var(--theme-green-soft) 80%, transparent), transparent 32%),
+    radial-gradient(circle at 92% 88%, rgb(242 140 40 / 8%), transparent 28%);
+  background-color: var(--theme-background);
+}
+
+.theme-landing-hero-background {
+  background-image:
+    radial-gradient(ellipse at 80% 28%, color-mix(in srgb, var(--theme-green-soft) 85%, transparent), transparent 40%),
+    radial-gradient(ellipse at 12% 82%, rgb(242 140 40 / 8%), transparent 32%);
+  background-color: var(--theme-background);
+}
+
+.theme-hero-heading-gradient {
+  background-image: linear-gradient(
+    to right,
+    var(--theme-heading-green),
+    var(--theme-heading-mid),
+    #f28c28
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
 }

@@ -54,10 +54,12 @@ export default function ProtectedRoute({ children }) {
 
   if (authError) {
     return (
-      <main className="grid min-h-screen place-content-center justify-items-center gap-3 bg-sweety-background px-6 text-center text-rose-800">
-        <p className="max-w-sm text-sm leading-6">{authError}</p>
+      <main className="grid min-h-screen place-content-center justify-items-center gap-3 bg-white px-6 text-center text-sweety-forest">
+        <p className="max-w-sm rounded-2xl border border-sweety-accent-border bg-sweety-accent-soft px-4 py-3 text-sm leading-6 text-[#9a4408]">
+          {authError}
+        </p>
         <button
-          className="rounded-xl border border-sweety-border bg-white px-5 py-3 text-sm font-bold text-sweety-forest transition hover:bg-sweety-soft"
+          className="rounded-xl bg-sweety-primary px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-sweety-deep"
           onClick={() => window.location.reload()}
           type="button"
         >
